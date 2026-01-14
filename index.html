@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <title>Kardelen Endüstri</title>
+    <link rel="icon" type="image/png" href="favicon.png.png">
+    <link rel="stylesheet" href="style.css">
+
+</head>
+<body>
+
+<header id="anasayfa" class="header">
+    <h1>Kardelen Endüstri</h1>
+    <p>Otomotiv yan sanayinde sürdürülebilir ve yenilikçi üretim anlayışı.</p>
+    <nav  class="navbar">
+        <a href="#anasayfa"  class="nav-link">Anasayfa |</a>
+        <a href="#hakkimizda"  class="nav-link">Hakkımızda |</a>
+        <a href="#hizmetler"  class="nav-link">Hizmetler |</a>
+        <a href="#iletisim"  class="nav-link">İletişim |</a>
+        <button class="menu-toggle" aria-label="Menüyü Aç">
+  ☰
+</button>
+
+    </nav>
+</header>
+<br>
+
+
+ <section   id="hakkimizda" class="about container">
+      <h2>Hakkımızda</h2>
+      <p>
+        Kardelen Endüstri olarak, sektör deneyimimiz ve yenilikçi bakış açımızla
+  iş ortaklarımıza güvenilir, sürdürülebilir ve yüksek kaliteli üretim çözümleri sunuyoruz.
+  Müşteri ihtiyaçlarını doğru analiz eden yaklaşımımız sayesinde,
+  her projede verimliliği artıran ve uzun vadeli değer yaratan çözümler geliştiriyoruz.
+      </p>
+      <br>
+      <br>
+
+     <div class="about-image">
+      <img src="image/industrial.jpg" alt="Endüstriyel üretim alanı">
+
+  </div>
+</section>
+
+<section  id="hizmetler" class="services container">
+  <h2>Hizmetlerimiz</h2>
+
+  <div class="service-cards">
+    <div class="service-card">
+      <div class="service-icon">💻</div>
+      <h3>Web Tasarım</h3>
+      <p>Modern ve responsive web siteleri</p>
+    </div>
+
+    <div class="service-card">
+      <div class="service-icon">💻</div>
+      <h3>Kurumsal Web</h3>
+      <p>Firma kimliğine uygun çözümler</p>
+    </div>
+
+    <div class="service-card">
+      <div class="service-icon">💻</div>
+      <h3>Destek</h3>
+      <p>Teknik destek ve danışmanlık</p>
+    </div>
+  </div>
+</section>
+
+
+
+<section id="iletisim" class="contact container">
+  <h2>İletişim</h2>
+
+ <form class="contact-form" id="contactForm">
+  <input type="text" placeholder="Adınız Soyadınız" required>
+  <input type="email" placeholder="E-posta Adresiniz" required>
+  <textarea placeholder="Mesajınız" required></textarea>
+  <button type="submit">Gönder</button>
+</form>
+
+<section id="home" class="hero">
+  <div class="hero-content">
+    <p>Kaliteli ve güvenilir üretim çözümleri</p>
+    <a href="#contact" class="btn">İletişime Geç</a>
+  </div>
+</section>
+
+</section>
+
+<footer>
+    <p>© 2026 Kardelen Endüstri</p>
+</footer>
+
+<script>
+  const form = document.getElementById("contactForm");
+
+  form.addEventListener("submit", function (e) {
+    e.preventDefault(); // sayfa yenilenmesin
+
+    alert("Mesajınız başarıyla gönderildi. Teşekkür ederiz!");
+
+    form.reset(); // formu temizler
+  });
+</script>
+
+
+<footer class="footer">
+  <div class="footer-content">
+    <h3>Kardelen Endüstri</h3>
+    <p>Endüstriyel çözümler ve kurumsal hizmetler</p>
+
+    <div class="footer-info">
+      <span>📞 +90 5XX XXX XX XX</span>
+      <span>✉️ info@kardelenendustri.com</span>
+    </div>
+
+    <p class="copyright">
+      © 2026 Kardelen Endüstri. Tüm hakları saklıdır.
+    </p>
+  </div>
+</footer>
+
+<script>
+  const sections = document.querySelectorAll("section[id]");
+  const navLinks = document.querySelectorAll(".nav-link");
+
+  window.addEventListener("scroll", () => {
+    let current = "";
+
+    sections.forEach(section => {
+      const sectionTop = section.offsetTop - 100;
+      if (scrollY >= sectionTop) {
+        current = section.getAttribute("id");
+      }
+    });
+
+    navLinks.forEach(link => {
+      link.classList.remove("active");
+      if (link.getAttribute("href") === `#${current}`) {
+        link.classList.add("active");
+      }
+    });
+  });
+</script>
+
+  <script>
+    const menuToggle = document.querySelector(".menu-toggle");
+    const navbar = document.querySelector(".navbar");
+   
+    menuToggle.addEventListener("click", () => {
+      navbar.classList.toggle("active");
+    });
+
+    navLinks.forEach(link => {
+      link.addEventListener("click", () => {
+        navbar.classList.remove("active");
+      });
+    });
+  </script>
+
+</body>
+</html>
